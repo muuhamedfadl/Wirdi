@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#f0faf4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="وِرْدي">
+<title>وِرْدي — رفيقك اليومي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a5c38;
+    --green-mid: #2d8653;
+    --green-light: #4caf7d;
+    --green-pale: #c8f0d8;
+    --green-bg: #f0faf4;
+    --cream: #fdfaf5;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --text-dark: #1a2e22;
+    --text-mid: #3d5a47;
+    --text-light: #6b8f78;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(26,92,56,0.10);
+    --shadow-sm: 0 2px 10px rgba(26,92,56,0.08);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--green-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+    padding: 20px 20px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+
+  .app-title {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .app-subtitle {
+    font-size: 12px;
+    color: var(--green-pale);
+    margin-top: 2px;
+  }
+
+  .date-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--white);
+    backdrop-filter: blur(10px);
+  }
+
+  .progress-section {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--green-pale);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.2);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    border-radius: 100px;
+    transition: width 0.6s ease;
+    width: 0%;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    gap: 8px;
+    padding: 16px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 2px solid var(--green-pale);
+    background: var(--white);
+    color: var(--text-mid);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+
+  .nav-btn.active {
+    background: var(--green-deep);
+    border-color: var(--green-deep);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(26,92,56,0.3);
+  }
+
+  /* MAIN */
+  .main {
+    padding: 16px;
+    padding-bottom: 100px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  /* DHIKR CARD */
+  .dhikr-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--green-pale);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dhikr-card.done {
+    background: linear-gradient(135deg, #f0faf4, #e0f5e9);
+    border-color: var(--green-light);
+    opacity: 0.75;
+  }
+
+  .dhikr-card.done::after {
+    content: '✓';
+    position: absolute;
+    top: 12px; left: 12px;
+    width: 28px; height: 28px;
+    background: var(--green-mid);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    line-height: 28px;
+    text-align: center;
+  }
+
+  .dhikr-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .dhikr-translation {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .dhikr-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dhikr-count-badge {
+    background: var(--green-bg);
+    border: 1.5px solid var(--green-pale);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+
+  .dhikr-btn {
+    background: var(--green-mid);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .dhikr-btn:active { transform: scale(0.95); }
+  .dhikr-btn.done-btn {
+    background: var(--green-light);
+    pointer-events: none;
+  }
+
+  /* COUNTER */
+  .counter-card {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .counter-card::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .counter-number {
+    font-family: 'Amiri', serif;
+    font-size: 80px;
+    color: var(--white);
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    position: relative; z-index: 1;
+  }
+
+  .counter-target {
+    font-size: 14px;
+    color: var(--green-pale);
+    margin-top: 6px;
+    position: relative; z-index: 1;
+  }
+
+  .counter-name {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    position: relative; z-index: 1;
+  }
+
+  .counter-ring {
+    width: 140px; height: 140px;
+    margin: 0 auto 16px;
+    position: relative; z-index: 1;
+  }
+
+  .counter-ring svg {
+    transform: rotate(-90deg);
+    width: 140px; height: 140px;
+  }
+
+  .counter-ring .bg { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 8; }
+  .counter-ring .fill {
+    fill: none;
+    stroke: var(--gold-light);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 376;
+    stroke-dashoffset: 376;
+    transition: stroke-dashoffset 0.4s ease;
+  }
+
+  .counter-inner {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .counter-tap-btn {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    backdrop-filter: blur(10px);
+    position: relative; z-index: 1;
+    margin-top: 8px;
+  }
+
+  .counter-tap-btn:active {
+    background: rgba(255,255,255,0.25);
+    transform: scale(0.98);
+  }
+
+  .counter-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .counter-ctrl-btn {
+    flex: 1;
+    background: var(--white);
+    border: 2px solid var(--green-pale);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-deep);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .counter-ctrl-btn:active { background: var(--green-pale); }
+
+  .tasbih-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .tasbih-opt {
+    background: var(--white);
+    border: 2px solid var(--green-pale);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tasbih-opt.active {
+    border-color: var(--green-mid);
+    background: linear-gradient(135deg, #e8f8ef, #f0faf4);
+  }
+
+  .tasbih-opt-ar {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .tasbih-opt-label {
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* QURAN */
+  .quran-card {
+    background: linear-gradient(135deg, var(--cream), var(--white));
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--green-pale);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .quran-bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--green-deep);
+    margin-bottom: 20px;
+  }
+
+  .quran-ayah {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
+    line-height: 2;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .quran-ref {
+    display: inline-block;
+    background: var(--green-bg);
+    border: 1.5px solid var(--green-pale);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--green-deep);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .quran-translation {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    border-top: 1px solid var(--green-pale);
+    padding-top: 14px;
+    text-align: right;
+  }
+
+  .next-ayah-btn {
+    width: 100%;
+    margin-top: 16px;
+    background: var(--green-deep);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .next-ayah-btn:active { opacity: 0.85; transform: scale(0.99); }
+
+  /* PRAYER TIMES */
+  .prayer-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--green-pale);
+    margin-bottom: 16px;
+  }
+
+  .prayer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--green-bg);
+    transition: background 0.2s;
+  }
+
+  .prayer-item:last-child { border-bottom: none; }
+
+  .prayer-item.current {
+    background: linear-gradient(135deg, var(--green-bg), #e5f7ed);
+  }
+
+  .prayer-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .prayer-icon {
+    width: 32px; height: 32px;
+    background: var(--green-bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+
+  .prayer-time {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-deep);
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .current-tag {
+    font-size: 10px;
+    background: var(--green-mid);
+    color: white;
+    border-radius: 50px;
+    padding: 2px 8px;
+    font-weight: 600;
+  }
+
+  /* ISTIGHFAR */
+  .istighfar-hero {
+    background: linear-gradient(135deg, #1a5c38, #2d8653);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .istighfar-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 32px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .istighfar-meaning {
+    font-size: 13px;
+    color: var(--green-pale);
+    margin-bottom: 20px;
+  }
+
+  .istighfar-counter-display {
+    font-size: 64px;
+    color: white;
+    font-family: 'Amiri', serif;
+    line-height: 1;
+  }
+
+  .istighfar-tap {
+    width: 100%;
+    margin-top: 16px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .istighfar-tap:active {
+    background: rgba(255,255,255,0.25);
+    transform: scale(0.98);
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--white);
+    border-top: 1.5px solid var(--green-pale);
+    display: flex;
+    box-shadow: 0 -4px 20px rgba(26,92,56,0.10);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .bot-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: transparent;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .bot-icon { font-size: 20px; margin-bottom: 3px; }
+  .bot-label { font-size: 10px; color: var(--text-light); font-weight: 600; }
+  .bot-btn.active .bot-label { color: var(--green-deep); }
+  .bot-btn.active .bot-icon { transform: scale(1.15); }
+
+  .info-box {
+    background: linear-gradient(135deg, var(--gold-light) 0%, #fef9e7 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #7a5c00;
+    line-height: 1.7;
+  }
+
+  .pulse { animation: pulse 1.5s infinite; }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .complete-animation {
+    animation: celebrate 0.5s ease;
+  }
+
+  @keyframes celebrate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="app-title">وِرْدي 🌿</div>
+      <div class="app-subtitle">رفيقك الروحي اليومي</div>
+    </div>
+    <div class="date-badge" id="dateDisplay">جاري التحميل...</div>
+  </div>
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>إنجاز اليوم</span>
+      <span id="progressText">0 / 6</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('morning')">🌅 أذكار الصباح</button>
+  <button class="nav-btn" onclick="showSection('evening')">🌆 أذكار المساء</button>
+  <button class="nav-btn" onclick="showSection('tasbih')">📿 تسبيح</button>
+  <button class="nav-btn" onclick="showSection('istighfar')">🤲 استغفار</button>
+  <button class="nav-btn" onclick="showSection('quran')">📖 ورد القرآن</button>
+  <button class="nav-btn" onclick="showSection('prayer')">🕌 الصلاة</button>
+</div>
+
+<div class="main">
+
+  <!-- MORNING -->
+  <div class="section active" id="morning">
+    <div class="section-title">أذكار الصباح</div>
+    <div class="section-desc">تُقال من بعد صلاة الفجر حتى شروق الشمس</div>
+    <div id="morningCards"></div>
+  </div>
+
+  <!-- EVENING -->
+  <div class="section" id="evening">
+    <div class="section-title">أذكار المساء</div>
+    <div class="section-desc">تُقال من بعد صلاة العصر حتى غروب الشمس</div>
+    <div id="eveningCards"></div>
+  </div>
+
+  <!-- TASBIH -->
+  <div class="section" id="tasbih">
+    <div class="section-title">التسبيح</div>
+    <div class="section-desc">سبّح الله واذكره في كل وقت</div>
+    <div class="tasbih-options" id="tasbihOptions"></div>
+    <div class="counter-card">
+      <div class="counter-ring">
+        <svg viewBox="0 0 140 140">
+          <circle class="bg" cx="70" cy="70" r="60"/>
+          <circle class="fill" id="tasbihRing" cx="70" cy="70" r="60"/>
+        </svg>
+        <div class="counter-inner">
+          <div style="font-family:'Amiri',serif;font-size:16px;color:var(--gold-light)" id="tasbihName">سبحان الله</div>
+          <div style="font-size:48px;color:white;font-family:'Amiri',serif;line-height:1" id="tasbihCount">0</div>
+          <div style="font-size:12px;color:var(--green-pale)" id="tasbihTarget">من 33</div>
+        </div>
+      </div>
+      <button class="counter-tap-btn" onclick="tapTasbih()">اضغط للتسبيح 👆</button>
+      <div class="counter-controls">
+        <button class="counter-ctrl-btn" onclick="resetTasbih()">🔄 إعادة</button>
+        <button class="counter-ctrl-btn" onclick="undoTasbih()">↩️ تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISTIGHFAR -->
+  <div class="section" id="istighfar">
+    <div class="section-title">الاستغفار</div>
+    <div class="section-desc">استغفر الله واسأله التوبة والمغفرة</div>
+    <div class="info-box">
+      💛 قال النبي ﷺ: «إنه ليُغانُ على قلبي وإني لأستغفرُ اللهَ في اليومِ مئةَ مرة»
+    </div>
+    <div class="istighfar-hero">
+      <div class="istighfar-arabic">أَسْتَغْفِرُ اللَّهَ</div>
+      <div class="istighfar-meaning">أطلب من الله المغفرة والعفو</div>
+      <div class="istighfar-counter-display" id="istighfarCount">0</div>
+      <div style="font-size:12px;color:var(--green-pale);margin-top:4px">الهدف: 100 مرة يومياً</div>
+      <button class="istighfar-tap" onclick="tapIstighfar()">اضغط للاستغفار 🤲</button>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button class="istighfar-tap" style="flex:1;font-size:13px;padding:10px" onclick="resetIstighfar()">🔄 إعادة</button>
+        <button class="istighfar-tap" style="flex:1;font-size:13px;padding:10px" onclick="undoIstighfar()">↩️ تراجع</button>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:var(--radius-sm);padding:16px;border:1.5px solid var(--green-pale);">
+      <div style="font-family:'Amiri',serif;font-size:20px;color:var(--green-deep);margin-bottom:8px;text-align:center">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ</div>
+      <div style="font-size:12px;color:var(--text-light);text-align:center">سيد الاستغفار</div>
+    </div>
+  </div>
+
+  <!-- QURAN -->
+  <div class="section" id="quran">
+    <div class="section-title">ورد القرآن</div>
+    <div class="section-desc">آية اليوم وحفظ القرآن الكريم</div>
+    <div class="info-box">
+      💛 قال النبي ﷺ: «اقرأوا القرآن فإنه يأتي يومَ القيامةِ شفيعاً لأصحابه»
+    </div>
+    <div class="quran-card" id="quranCard">
+      <div class="quran-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="quran-ayah" id="quranAyah">ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَـٰلَمِینَ</div>
+      <div class="quran-ref" id="quranRef">الفاتحة — آية ٢</div>
+      <div class="quran-translation" id="quranTrans">الحمد والشكر والثناء كله لله وحده، رب جميع الخلائق ومالكهم ومدبر أمورهم.</div>
+      <button class="next-ayah-btn" onclick="nextAyah()">📖 الآية التالية ←</button>
+    </div>
+    <div style="background:var(--white);border-radius:var(--radius-sm);padding:16px;border:1.5px solid var(--green-pale);text-align:center">
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:8px">آيات قرأتها اليوم</div>
+      <div style="font-family:'Amiri',serif;font-size:40px;color:var(--green-deep)" id="ayahCount">0</div>
+    </div>
+  </div>
+
+  <!-- PRAYER -->
+  <div class="section" id="prayer">
+    <div class="section-title">أوقات الصلاة</div>
+    <div class="section-desc">أوقات الصلاة التقريبية — القاهرة</div>
+    <div class="prayer-card">
+      <div class="prayer-item" id="p-fajr">
+        <div class="prayer-name"><div class="prayer-icon">🌙</div> الفجر</div>
+        <div style="text-align:left"><div class="prayer-time">4:15 ص</div></div>
+      </div>
+      <div class="prayer-item" id="p-dhuhr">
+        <div class="prayer-name"><div class="prayer-icon">☀️</div> الظهر</div>
+        <div style="text-align:left"><div class="prayer-time">12:00 م</div></div>
+      </div>
+      <div class="prayer-item" id="p-asr">
+        <div class="prayer-name"><div class="prayer-icon">🌤️</div> العصر</div>
+        <div style="text-align:left"><div class="prayer-time">3:30 م</div></div>
+      </div>
+      <div class="prayer-item" id="p-maghrib">
+        <div class="prayer-name"><div class="prayer-icon">🌅</div> المغرب</div>
+        <div style="text-align:left"><div class="prayer-time">6:45 م</div></div>
+      </div>
+      <div class="prayer-item" id="p-isha">
+        <div class="prayer-name"><div class="prayer-icon">🌃</div> العشاء</div>
+        <div style="text-align:left"><div class="prayer-time">8:15 م</div></div>
+      </div>
+    </div>
+    <div class="info-box">
+      🕌 هذه الأوقات تقريبية لمدينة القاهرة. استخدم تطبيق أذان لأوقات دقيقة حسب موقعك.
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bot-btn active" onclick="showSection('morning');setBot(this)">
+    <div class="bot-icon">🌅</div>
+    <div class="bot-label">الصباح</div>
+  </button>
+  <button class="bot-btn" onclick="showSection('evening');setBot(this)">
+    <div class="bot-icon">🌆</div>
+    <div class="bot-label">المساء</div>
+  </button>
+  <button class="bot-btn" onclick="showSection('tasbih');setBot(this)">
+    <div class="bot-icon">📿</div>
+    <div class="bot-label">تسبيح</div>
+  </button>
+  <button class="bot-btn" onclick="showSection('istighfar');setBot(this)">
+    <div class="bot-icon">🤲</div>
+    <div class="bot-label">استغفار</div>
+  </button>
+  <button class="bot-btn" onclick="showSection('quran');setBot(this)">
+    <div class="bot-icon">📖</div>
+    <div class="bot-label">قرآن</div>
+  </button>
+</div>
+
+<script>
+// === DATA ===
+const morningAdhkar = [
+  { ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", tr: "أصبحنا وأصبح كل الملك لله، والحمد كله لله", count: 1 },
+  { ar: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", tr: "اللهم بك نبدأ يومنا وبك ننهيه وبك نحيا ونموت", count: 1 },
+  { ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ — اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ", tr: "آية الكرسي — أعظم آية في القرآن الكريم", count: 1 },
+  { ar: "قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ...", tr: "سورة الإخلاص — تعدل ثلث القرآن", count: 3 },
+  { ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", tr: "من قالها ثلاثاً لم يضره شيء حتى يمسي", count: 3 },
+  { ar: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي", tr: "دعاء العافية في الجسد والحواس", count: 3 },
+];
+
+const eveningAdhkar = [
+  { ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", tr: "أمسينا وكل الملك لله وحده لا شريك له", count: 1 },
+  { ar: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ", tr: "اللهم بك نمسي وبك نصبح وبك نحيا ونموت", count: 1 },
+  { ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", tr: "من قالها ثلاثاً لم يضره لدغ تلك الليلة", count: 3 },
+  { ar: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ", tr: "من قالها أربعاً أعتقه الله من النار", count: 4 },
+  { ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ", tr: "دعاء العفو والعافية في الدنيا والآخرة", count: 3 },
+];
+
+const tasbihList = [
+  { ar: "سُبْحَانَ اللَّهِ", label: "التسبيح", target: 33 },
+  { ar: "الْحَمْدُ لِلَّهِ", label: "التحميد", target: 33 },
+  { ar: "اللَّهُ أَكْبَرُ", label: "التكبير", target: 34 },
+  { ar: "لَا إِلَهَ إِلَّا اللَّهُ", label: "التهليل", target: 100 },
+];
+
+const ayahs = [
+  { ar: "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَـٰلَمِینَ", ref: "الفاتحة — آية ٢", tr: "الحمد والشكر والثناء كله لله وحده، رب جميع الخلائق ومالكهم ومدبر أمورهم." },
+  { ar: "وَمَن يَتَّقِ ٱللَّهَ يَجۡعَل لَّهُۥ مَخۡرَجًا ۝ وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُ", ref: "الطلاق — آية ٢-٣", tr: "من يخاف الله ويتقيه جعل الله له مخرجاً من كل ضيق، ورزقه من حيث لا يتوقع ولا يحتسب." },
+  { ar: "إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا", ref: "الشرح — آية ٦", tr: "إن مع كل شدة وضيق يسراً وفرجاً من الله سبحانه وتعالى." },
+  { ar: "وَبَشِّرِ ٱلصَّـٰبِرِینَ", ref: "البقرة — آية ١٥٥", tr: "بشّر يا محمد الصابرين على المصائب والشدائد بالثواب العظيم عند الله." },
+  { ar: "فَٱذۡكُرُونِیٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِی وَلَا تَكۡفُرُونِ", ref: "البقرة — آية ١٥٢", tr: "اذكروني بطاعتي وعبادتي أذكركم برحمتي ومغفرتي، واشكروا نعمتي ولا تكفروها." },
+  { ar: "حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِیلُ", ref: "آل عمران — آية ١٧٣", tr: "كافينا الله ونعم الوكيل الذي يتولى أمورنا ويكفينا كل ما أهمّنا." },
+  { ar: "رَبَّنَاۤ ءَاتِنَا فِی ٱلدُّنۡیَا حَسَنَةً وَفِی ٱلۡـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ", ref: "البقرة — آية ٢٠١", tr: "ربنا أعطنا خيراً في الدنيا وخيراً في الآخرة وأجرنا من عذاب النار." },
+];
+
+// === STATE ===
+let state = {
+  morningDone: [],
+  eveningDone: [],
+  tasbihIdx: 0,
+  tasbihCount: 0,
+  istighfarCount: 0,
+  ayahIdx: 0,
+  ayahCount: 0,
+};
+
+// Load from localStorage
+try {
+  const saved = localStorage.getItem('wirdi_state');
+  if (saved) state = { ...state, ...JSON.parse(saved) };
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem('wirdi_state', JSON.stringify(state)); } catch(e) {}
+}
+
+// === DATE ===
+function setDate() {
+  const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const d = new Date();
+  document.getElementById('dateDisplay').textContent = `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+}
+
+// === RENDER DHIKR ===
+function renderDhikr(list, containerId, doneArr, section) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  list.forEach((item, i) => {
+    const done = doneArr.includes(i);
+    c.innerHTML += `
+      <div class="dhikr-card ${done ? 'done' : ''}" id="${section}-card-${i}">
+        <div class="dhikr-arabic">${item.ar}</div>
+        <div class="dhikr-translation">${item.tr}</div>
+        <div class="dhikr-footer">
+          <div class="dhikr-count-badge">${item.count === 1 ? 'مرة واحدة' : item.count + ' مرات'}</div>
+          <button class="dhikr-btn ${done ? 'done-btn' : ''}" onclick="markDhikr('${section}',${i})">${done ? '✓ تم' : 'تم ✓'}</button>
+        </div>
+      </div>`;
+  });
+}
+
+function markDhikr(section, idx) {
+  const arr = section === 'morning' ? state.morningDone : state.eveningDone;
+  if (!arr.includes(idx)) {
+    arr.push(idx);
+    if (section === 'morning') state.morningDone = arr;
+    else state.eveningDone = arr;
+    save();
+    renderDhikr(section === 'morning' ? morningAdhkar : eveningAdhkar,
+      section === 'morning' ? 'morningCards' : 'eveningCards', arr, section);
+    updateProgress();
+    const card = document.getElementById(`${section}-card-${idx}`);
+    if (card) card.classList.add('complete-animation');
+  }
+}
+
+// === TASBIH ===
+function renderTasbihOptions() {
+  const c = document.getElementById('tasbihOptions');
+  c.innerHTML = '';
+  tasbihList.forEach((t, i) => {
+    c.innerHTML += `
+      <div class="tasbih-opt ${i === state.tasbihIdx ? 'active' : ''}" onclick="selectTasbih(${i})">
+        <div class="tasbih-opt-ar">${t.ar}</div>
+        <div class="tasbih-opt-label">${t.label}</div>
+      </div>`;
+  });
+}
+
+function selectTasbih(i) {
+  state.tasbihIdx = i;
+  state.tasbihCount = 0;
+  save();
+  renderTasbihOptions();
+  updateTasbihUI();
+}
+
+function tapTasbih() {
+  const t = tasbihList[state.tasbihIdx];
+  state.tasbihCount++;
+  if (state.tasbihCount > t.target) state.tasbihCount = t.target;
+  save();
+  updateTasbihUI();
+  updateProgress();
+}
+
+function resetTasbih() { state.tasbihCount = 0; save(); updateTasbihUI(); }
+function undoTasbih() { if (state.tasbihCount > 0) { state.tasbihCount--; save(); updateTasbihUI(); } }
+
+function updateTasbihUI() {
+  const t = tasbihList[state.tasbihIdx];
+  document.getElementById('tasbihCount').textContent = state.tasbihCount;
+  document.getElementById('tasbihName').textContent = t.ar;
+  document.getElementById('tasbihTarget').textContent = `من ${t.target}`;
+  const pct = Math.min(state.tasbihCount / t.target, 1);
+  const circ = 376;
+  document.getElementById('tasbihRing').style.strokeDashoffset = circ - (circ * pct);
+}
+
+// === ISTIGHFAR ===
+function tapIstighfar() {
+  state.istighfarCount++;
+  save();
+  document.getElementById('istighfarCount').textContent = state.istighfarCount;
+  updateProgress();
+}
+function resetIstighfar() { state.istighfarCount = 0; save(); document.getElementById('istighfarCount').textContent = 0; }
+function undoIstighfar() { if (state.istighfarCount > 0) { state.istighfarCount--; save(); document.getElementById('istighfarCount').textContent = state.istighfarCount; } }
+
+// === QURAN ===
+function renderAyah() {
+  const a = ayahs[state.ayahIdx % ayahs.length];
+  document.getElementById('quranAyah').textContent = a.ar;
+  document.getElementById('quranRef').textContent = a.ref;
+  document.getElementById('quranTrans').textContent = a.tr;
+}
+
+function nextAyah() {
+  state.ayahIdx++;
+  state.ayahCount++;
+  save();
+  renderAyah();
+  document.getElementById('ayahCount').textContent = state.ayahCount;
+  updateProgress();
+}
+
+// === PROGRESS ===
+function updateProgress() {
+  let done = 0;
+  if (state.morningDone.length === morningAdhkar.length) done++;
+  if (state.eveningDone.length === eveningAdhkar.length) done++;
+  if (state.tasbihCount >= tasbihList[state.tasbihIdx].target) done++;
+  if (state.istighfarCount >= 100) done++;
+  if (state.ayahCount >= 3) done++;
+  const total = 5;
+  document.getElementById('progressText').textContent = `${done} / ${total}`;
+  document.getElementById('progressFill').style.width = `${(done/total)*100}%`;
+}
+
+// === NAV ===
+const sections = ['morning','evening','tasbih','istighfar','quran','prayer'];
+function showSection(id) {
+  sections.forEach(s => {
+    document.getElementById(s).classList.toggle('active', s === id);
+  });
+  document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', sections[i] === id);
+  });
+}
+
+function setBot(el) {
+  document.querySelectorAll('.bot-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// === INIT ===
+setDate();
+renderDhikr(morningAdhkar, 'morningCards', state.morningDone, 'morning');
+renderDhikr(eveningAdhkar, 'eveningCards', state.eveningDone, 'evening');
+renderTasbihOptions();
+updateTasbihUI();
+document.getElementById('istighfarCount').textContent = state.istighfarCount;
+renderAyah();
+document.getElementById('ayahCount').textContent = state.ayahCount;
+updateProgress();
+
+// Register Service Worker for PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+</script>
+</body>
+</html>
